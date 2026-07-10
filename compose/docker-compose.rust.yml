@@ -1,0 +1,9 @@
+services:
+  document-updater:
+    build:
+      context: ..
+      dockerfile: docker/document-updater.Dockerfile
+    environment:
+      RUST_LOG: ${RUST_LOG:-info}
+      DOCUMENT_UPDATER_PORT: 3003
+    command: ["document-updater"]
